@@ -1,0 +1,13 @@
+{
+  "appId": "com.magiccalc.app",
+  "appName": "MagicCalc",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
