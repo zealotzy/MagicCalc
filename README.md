@@ -1,6 +1,6 @@
-# MagicCalc 魔法计算器
+# MagicCalc 魔法计算器 （用于复现2026春晚魔术道具）
 
-一个基于 Vue 3 + Capacitor 的跨平台计算器 App，支持编译到 Android 和 iOS。
+一个基于 Vue 3 + Capacitor 的跨平台计算器 App，支持编译到 Android 和 iOS。其魔法功能用于复现2026春晚的一个魔术
 
 ## 功能特性
 
