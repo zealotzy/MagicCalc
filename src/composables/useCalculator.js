@@ -10,13 +10,13 @@ export function useCalculator(isMagicMode) {
   const justCalculated = ref(false)   // 是否刚按了等号
 
   // ===== 魔法模式专用状态 =====
-  // 连续加法完成次数（每次加法运算完成后+1）
+  // 加法完成次数（每次加法运算完成后+1）
   const addCompletedCount = ref(0)
   // 最近一次加法完成后的结果（用于计算魔法数值）
   const lastAddResult = ref(0)
-  // 是否处于魔法锁定状态（第三次加法的加数输入阶段）
+  // 是否处于魔法锁定状态（第二次加法的加数输入阶段）
   const magicInputLocked = ref(false)
-  // 魔法数值（第三次加法的加数，无论用户按什么都显示这个）
+  // 魔法数值（第二次加法的加数，无论用户按什么都显示这个）
   const magicValue = ref(null)
 
   // ===== 工具函数 =====
@@ -72,10 +72,10 @@ export function useCalculator(isMagicMode) {
   }
 
   // 检查并触发魔法锁定
-  // 在用户按下第三次"+"时调用
+  // 在用户按下第二次"+"时调用（第1次加法完成后）
   function tryActivateMagicLock() {
-    if (addCompletedCount.value >= 2) {
-      // 计算魔法数值：当前时间数 - 前两次加法的最终结果
+    if (addCompletedCount.value >= 1) {
+      // 计算魔法数值：当前时间数 - 第1次加法的结果
       const timeNum = getTimeNumber()
       const magic = timeNum - lastAddResult.value
       magicValue.value = magic

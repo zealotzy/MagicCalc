@@ -24,8 +24,7 @@
         <!-- 魔法模式状态提示 -->
         <div v-if="isMagicMode" class="magic-status">
           <span v-if="magicInputLocked" class="magic-locked">🔮 魔法已激活</span>
-          <span v-else-if="addCompletedCount === 1" class="magic-hint">✨ 第1次加法完成</span>
-          <span v-else-if="addCompletedCount >= 2" class="magic-hint">✨ 第2次加法完成，魔法即将触发...</span>
+          <span v-else-if="addCompletedCount >= 1" class="magic-hint">✨ 第1次加法完成，魔法即将触发...</span>
           <span v-else class="magic-idle">✨ 魔法模式</span>
         </div>
 
